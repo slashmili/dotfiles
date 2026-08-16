@@ -1,3 +1,15 @@
 .vim/
 .DS_Store
 *~
+
+# Neovim (LazyVim) local/generated files -- was nvim/.config/nvim/.gitignore
+# (that file only makes sense if ~/.config/nvim is its own git repo, which
+# it isn't here; it's tracked as part of this repo instead).
+nvim/.config/nvim/tt.*
+nvim/.config/nvim/.tests
+nvim/.config/nvim/doc/tags
+nvim/.config/nvim/debug
+nvim/.config/nvim/.repro
+nvim/.config/nvim/foo.*
+nvim/.config/nvim/*.log
+nvim/.config/nvim/data

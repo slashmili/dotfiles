@@ -1,0 +1,17 @@
+#!/bin/bash
+# Bound to Super+Shift+X.
+#
+# Idle: open the "Dictate" quickshell picker (trigger.voxtype in
+#       omarchy-menu.jsonc) so a mode (Default / Command) can be chosen,
+#       which then runs `voxtype record start [--profile ...]`.
+# Recording: skip the picker and stop immediately -- otherwise the same
+#       key would just reopen the menu instead of ending the recording.
+
+state_file="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/voxtype/state"
+state=$(cat "$state_file" 2>/dev/null)
+
+if [[ $state == "recording" ]]; then
+  voxtype record stop
+else
+  omarchy-menu toggle trigger.voxtype
+fi
